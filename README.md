@@ -53,6 +53,14 @@
 - Supported students by delivering further explanation and graded vocabulary quiz and homework
 
 ## Projects
+### Forecasting Intraday Volatility from Trade and Quote Activity
+*Team project for Machine Learning for Financial Engineering and Operations, Columbia University (Fall 2026)*  
+Short-horizon volatility forecasts drive trade execution, intraday risk limits, and hedging, yet the standard benchmark (a stock's own recent realized volatility) ignores the information in trading and quote activity. We asked whether nonlinear boosted trees beat this benchmark and regularized linear models, whether bid-ask quote variables add value beyond trade data, and whether one model pooled across stocks outperforms separate per-stock models.   
+Using one-minute trade, bid, and ask bars for 17 U.S. stocks from January to July 2021, we forecast log realized volatility over the next 5, 15, and 30 minutes from 112 trade, quote, calendar, and cross-asset features. Ridge, Lasso, and XGBoost were each trained per stock, pooled across stocks, and pooled with stock-normalized features, validated on four chronological monthly folds, and scored once on a held-out July test month. I was responsible for data cleaning and evaluation: I built the pipeline that parses the misaligned trade and quote blocks into an 870,600 asset-minute panel, and the evaluation module (MAE, RMSE, QLIKE with a variance floor for zero-volatility minutes, rank correlation, and classifier calibration) with breakdowns by stock, time of day, and market-volatility regime.   
+On the July test, XGBoost reduced squared log error relative to the historical-volatility baseline by 46%, 41%, and 39% at the three horizons, ahead of the best linear model (45%, 38%, 37%). Pooling helped only when the model could account for differences between stocks, and quote variables added the most (up to +0.13 R²) where the rest of the model was weakest, mainly by identifying each stock's liquidity level. Gains were largest just after the open, and thinly traded stocks had two to three times the absolute error of the others but similar gains over the baseline.   
+📄 [Click to View PDF](assets/projects/Columbia2026Fall/MLFinance/FinalReport.pdf)  
+💻 [Click to View Code](https://github.com/Ry3n-Huang/intraday-vol-forecast)  
+
 ### Seat Occupancy Prediction–Based Tiered Pricing Policy for Performance Venues
 *Data Science Capstone Design 2, Department of Data Science, Ewha Womans University (Spring 2026) — Advisor: Prof. Sangyeop Kim*  
 South Korea's performing arts market has grown steadily, yet individual productions increasingly struggle with profitability, partly because venues still rely on a rigid, 3–5 tier fixed pricing structure. Since tickets are time-limited, capacity-constrained goods, we treated seat pricing as a revenue-management problem and asked whether seat-level demand could be predicted and used to design a more responsive pricing policy.   
